@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Resale AI - Personal</title>
+  <meta charset="utf-8">
+  <style>
+    body{font-family:sans-serif;max-width:600px;margin:40px auto;padding:20px;background:#f0f8ff;}
+    input,button{width:100%;padding:12px;margin:8px 0;font-size:16px;}
+    button{background:#0066cc;color:white;border:none;border-radius:6px;cursor:pointer;}
+    pre{background:#fff;padding:15px;border:1px solid #ddd;margin-top:20px;border-radius:6px;}
+    h1{color:#0066cc;}
+  </style>
+</head>
+<body>
+  <h1>Resale AI - Personal Use</h1>
+  <p>Upload photo + product name → get min/max price</p>
+  <input type="text" id="name" placeholder="e.g. iPhone 13, LEGO 75192, Nike Shoes">
+  <input type="file" id="photo" accept="image/*">
+  <button onclick="go()">Get Price</button>
+  <pre id="out">Result will appear here...</pre>
+
+  <script>
+  async function go() {
+    const out = document.getElementById('out');
+    out.textContent = 'Sending to your AI...';
+    
+    const form = new FormData();
+    form.append('product_name', document.getElementById('name').value);
+    form.append('file', document.getElementById('photo').files[0]);
+
+    // Send to YOUR LOCAL AI (runs on your PC)
+    const r = await fetch('http://127.0.0.1:8080/estimate', {method:'POST', body:form});
+    const j = await r.json();
+    out.textContent = JSON.stringify(j, null, 2);
+  }
+  </script>
+</body>
+</html>
